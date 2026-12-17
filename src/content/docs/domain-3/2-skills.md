@@ -59,7 +59,7 @@ A skill reads 60 files and writes long notes about them. Without `context: fork`
 The subagent does not see your conversation. So the skill itself must contain a complete task.
 
 :::note[On the exam and in the product now]
-Two fields work differently from what Exam Guide v1.0 says. On the exam, answer with the guide.
+Two fields work differently from what Exam Guide v1.2 says. On the exam, answer with the guide.
 
 - `allowed-tools`: the guide says that it **limits** the skill to these tools. Now it only removes the questions, and other tools still work. To block a tool, use `disallowed-tools`.
 - `argument-hint`: the guide says that it **asks for** the argument if you forget it. Now it is only a hint.

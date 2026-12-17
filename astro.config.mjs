@@ -38,6 +38,7 @@ export default defineConfig({
 				'index',
 				'phrases',
 				'topics',
+				'exam',
 				// The domain with the open page is expanded, the others are collapsed.
 				...domains.map((names, i) => ({
 					...names,

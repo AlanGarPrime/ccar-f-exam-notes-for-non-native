@@ -14,7 +14,9 @@ Languages: English (base), Russian.
 
 This is an unofficial project. It is not connected with Anthropic. It does not contain questions from the real exam or from practice tests.
 
-Technical facts were checked against Anthropic's documentation. What the site says about the exam itself is second-hand: we have not seen the official exam guide and know it from two free courses, [AI Cert Guides](https://aicertguides.com/learn) and [CertSafari](https://www.certsafari.com/anthropic/claude-certified-architect-foundations/learn). They are independent projects and are not connected with this one.
+Technical facts were checked against Anthropic's documentation. The list of topics and the exam terms follow the official exam guide, version 1.2, which Anthropic links on its [page with all certifications](https://anthropic-partners.skilljar.com/page/partner-certifications). The explanations, examples and traps are ours. We do not copy the guide or its sample questions.
+
+The notes began with two free courses on the same topics, [AI Cert Guides](https://aicertguides.com/learn) and [CertSafari](https://www.certsafari.com/anthropic/claude-certified-architect-foundations/learn). They are independent projects and are not connected with this one.
 
 ## Add your language
 

@@ -26,7 +26,7 @@ Choose with a flag: `claude mcp add --scope project …`.
 If one name is used in several scopes, the order is `local`, `project`, `user`. The first entry wins as a whole, and fields are not mixed.
 
 :::note[On the exam]
-Exam Guide v1.0 speaks about two levels: project and user. `local` is in the current documentation.
+Exam Guide v1.2 speaks about two levels: project and user. `local` is in the current documentation.
 :::
 
 ## Secrets

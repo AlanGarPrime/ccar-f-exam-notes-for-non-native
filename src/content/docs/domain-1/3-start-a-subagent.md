@@ -42,7 +42,7 @@ options = ClaudeAgentOptions(
 Only `tools` and `disallowedTools` really limit what a subagent can use. "Never edit files" in a prompt is a request, and `description` only helps the coordinator to choose.
 
 :::note[On the exam and in the product now]
-Exam Guide v1.0 says that the coordinator's `allowedTools` must include `"Task"`. Without it the coordinator cannot start subagents.
+Exam Guide v1.2 says that the coordinator's `allowedTools` must include `"Task"`. Without it the coordinator cannot start subagents.
 
 In the current SDK, `allowedTools` means "run without asking", and the `Agent` tool does not ask anyway. To take a tool away, use `disallowedTools`.
 :::

@@ -46,7 +46,7 @@ These two messages look alike, but the answers are different. Such a **contrast 
 - **Put them in tags** `<examples>` and `<example>`, so that Claude does not take them for instructions.
 
 :::note[How many]
-Exam Guide v1.0 says **2 to 4**. The current documentation says 3 to 5. In both cases a few good ones are better than a long list.
+Exam Guide v1.2 says **2 to 4**. The current documentation says 3 to 5. In both cases a few good ones are better than a long list.
 :::
 
 ## Examples for reading documents

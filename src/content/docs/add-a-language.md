@@ -39,7 +39,7 @@ You can also translate the buttons and messages. They are under `ui` in `en.yml`
 
 ## 3. Translate the pages
 
-Copy `index.mdx`, `phrases.mdx`, `topics.mdx` and this page from `src/content/docs/` to `src/content/docs/es/` and translate the text. In `phrases.mdx` and `topics.mdx`, add one more `../` to the start of the import path.
+Copy `index.mdx`, `phrases.mdx`, `topics.mdx`, `exam.md` and this page from `src/content/docs/` to `src/content/docs/es/` and translate the text. In `phrases.mdx` and `topics.mdx`, add one more `../` to the start of the import path.
 
 Then translate the topics in the folders `domain-1`, `domain-2` and so on, one file at a time. Keep the file names. At the top of the file leave only `title` and `description`: the links to phrases and documentation come from the English page. Keep the exam terms in English next to your translation, for example "цикл агента (**agentic loop**)". To translate the names of the domains in the menu, add your language under `translations` in `astro.config.mjs`.
 
@@ -49,7 +49,8 @@ Run `npm install` once, then `npm run build`. The build stops if a key in your f
 
 ## Rules for the content
 
-- Do not add questions from the real exam or sentences from them. The content of the exam is confidential.
+- Do not add questions from the real exam, sentences from them or anything else that you remember from it. The content of the exam is confidential, and everyone who takes it agrees to this.
+- You may use facts from the official exam guide in your own words. Do not copy or translate its sample questions.
 - Do not add questions or sentences from practice tests either. They belong to their authors, and many paid tests forbid copying.
 - Write your own examples. Do not copy text from courses or other guides.
 - Check each fact in Anthropic's documentation and add the link under `sources` in the English page.

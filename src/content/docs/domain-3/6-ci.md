@@ -11,6 +11,10 @@ sources:
     url: https://code.claude.com/docs/en/github-actions
   - title: Get structured output from agents (Agent SDK)
     url: https://code.claude.com/docs/en/agent-sdk/structured-outputs
+  - title: Turns and budget (Agent SDK)
+    url: https://code.claude.com/docs/en/agent-sdk/agent-loop#turns-and-budget
+  - title: Customize Code Review (REVIEW.md)
+    url: https://code.claude.com/docs/en/code-review-customize
 ---
 
 **Main idea.** **CI** is a server that checks your code after every change. Nobody sits there at the keyboard. So the command must contain everything: the prompt, the allowed tools and the format of the answer.
@@ -54,6 +58,34 @@ claude -p "Review the changes in this branch. Report only bugs." \
 
 A request for JSON in the prompt is not a guarantee. The schema is. If Claude could not do the task, `structured_output` is missing, so check that it exists.
 
+## A limit on turns and money
+
+Nobody sees that a job is going round in circles. So give it a limit, and Claude Code will stop by itself:
+
+```bash
+claude -p "Review the changes in this branch. Report only bugs." \
+  --max-turns 15 \
+  --max-budget-usd 2
+```
+
+| Flag | What it limits |
+| --- | --- |
+| `--max-turns` | The number of passes of the [agentic loop](../../domain-1/1-agentic-loop/) |
+| `--max-budget-usd` | The cost in US dollars, together with subagents. It is an estimate, and the last answer can go a little over the limit |
+
+Both flags work only with `-p`. Without them there is no limit.
+
+A job that reached the limit is **not finished**. In the JSON answer `subtype` is then `error_max_turns` or `error_max_budget_usd`. Check it before you use the result.
+
+## Your own system prompt
+
+| Flag | What happens to the standard prompt of Claude Code |
+| --- | --- |
+| `--append-system-prompt "…"` | It stays, and your text is **added** at the end |
+| `--system-prompt "…"` | Your text **replaces** all of it, also the advice on tools and the safety rules |
+
+For a review or tests, add. Replace only if the job is not about code at all.
+
 ## The reviewer must be independent
 
 A session that has just written the code remembers why it made each decision. It rarely doubts them. Start the review as a separate `claude -p`, without `--continue` and without `--resume` (**independent review instance**). Give it only the changes and the rules.
@@ -63,6 +95,12 @@ A session that has just written the code remembers why it made each decision. It
 After each new commit the review reports the same 5 problems, and the developers stop reading it. Give the reviewer its **earlier findings** and ask: "Report only new problems and those that are still not fixed."
 
 Let it check the whole change, not only the last commit. Otherwise it forgets the problems that nobody has fixed.
+
+## Rules only for reviews: REVIEW.md
+
+`CLAUDE.md` is loaded for every task. `REVIEW.md` in the root of the project is only for **code review**: what to report, how serious it is and what to skip. How to write such rules is in [4.1](../../domain-4/1-clear-criteria/).
+
+Two features read this file: Code Review on GitHub and the command `/code-review`. In CI you can run `claude -p "/code-review"`. If you write your own prompt, name the file in it: "Follow the rules in REVIEW.md."
 
 ## What the job knows about the project
 
@@ -85,3 +123,5 @@ A check that blocks the merge must be quick, because a developer is waiting. Use
 - **"Write the JSON format in the prompt."** Wrong if a program reads the answer. Use `--json-schema`.
 - **"Review only the last commit to avoid repeated comments."** Wrong. Old problems disappear from the report. Pass the earlier findings.
 - **"Repeat the rules for tests in the prompt of every job."** Wrong. Write them once in `CLAUDE.md`.
+- **"Write in the prompt: stop after 15 steps."** Wrong. This is a request. Use `--max-turns`.
+- **"Add our two rules with `--system-prompt`."** Wrong. You lose the whole standard prompt. Use `--append-system-prompt`.

@@ -9,28 +9,29 @@ sources:
     url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#use-examples-effectively
 ---
 
-**Main idea.** An assistant hands a conversation over to a person (**escalation**) for one of three reasons: the customer **asks** for a person, the rules **say nothing** about the case, or the assistant **cannot move forward**. An angry tone or a long task is not a reason.
+**Main idea.** An assistant hands a conversation over to a person (**escalation**) for one of three reasons: the customer **asks** for a person, the rules **do not settle** the case, or the assistant **cannot move forward**. An angry tone or a long task is not a reason.
 
 ## Three reasons
 
 1. **The customer asks for a person.** Hand over at once. Do not say "Let me try first" and do not ask more questions.
-2. **The rules do not cover the case** (**policy gap**). The assistant has no right to decide. A person who has this right must do it.
+2. **The rules do not settle the case.** They say nothing about it (**policy gap**), or the customer needs an exception to them (**policy exception**). The assistant has no right to decide. A person who has this right must do it.
 3. **No progress** (**no meaningful progress**). The assistant has really tried, and nothing works. Hand over with a list of what was tried.
 
 :::note[Where this list comes from]
-These three reasons are the exam's view, as the courses describe it. Anthropic's documentation advises to measure how often the assistant calls a person correctly, but it has no such list.
+The exam guide names these three reasons. Anthropic's documentation advises to measure how often the assistant calls a person correctly, but it has no such list.
 :::
 
-## No rule, or a rule that says no
+## No rule, a rule that says no, or an exception
 
-These two cases look alike, but the answers are opposite. The hotel's rule: "Cancellation is free up to 48 hours before arrival."
+These cases look alike, but the answers are different. The hotel's rule: "Cancellation is free up to 48 hours before arrival."
 
 | Situation | Is there a rule? | What to do |
 | --- | --- | --- |
 | A guest cancels 5 hours before arrival because plans have changed | Yes, and it says no | Refuse politely and explain the rule |
 | A guest cancels because a storm has closed the airport | No, the rule does not mention this | Call a person |
+| A guest is in hospital, cancels 5 hours before arrival and asks for an exception | Yes, it says no, but the guest asks for an **exception** | Call a person |
 
-In the second case both a refusal and a refund are wrong. The assistant would be inventing a rule that does not exist.
+In the last two cases both a refusal and a refund are wrong. The assistant would invent a rule, or make an exception that it has no right to make.
 
 ## An angry guest with a simple problem
 
@@ -60,7 +61,7 @@ Write clear rules in the system prompt and add examples in pairs that differ in 
 ```text
 Call a person if:
 - the guest asks for a person: at once, without questions;
-- our rules do not mention the case;
+- our rules do not mention the case, or the guest asks for an exception to them;
 - two attempts have failed: include what you tried.
 
 An angry tone alone is not a reason. Solve the problem and offer a person.
@@ -77,5 +78,6 @@ This is the first step. A separate classifier or an analysis of the mood comes l
 - **"The guest asks for a person, but the problem is easy, so solve it first."** Wrong. Respect the request.
 - **"The case is complicated, so call a person."** Wrong if the rules cover every step.
 - **"The rules do not mention it, so the answer is no."** Wrong. Silence is not a ban.
+- **"The guest has a serious reason, so make an exception this once."** Wrong. The assistant has no such right. A person decides.
 - **"Escalate when the guest is angry or when the confidence is below 70%."** Wrong. Both signals mislead.
 - **"Three records were found, so take the latest."** Wrong. Ask for one more detail.

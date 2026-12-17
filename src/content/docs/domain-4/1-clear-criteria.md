@@ -43,7 +43,7 @@ A simple test: would a new colleague understand the instruction without asking y
 - Test data that breaks the rules on purpose
 ```
 
-In Claude Code such rules for reviews live in a file `REVIEW.md`.
+In Claude Code such rules for reviews live in a file `REVIEW.md`. See [3.6](../../domain-3/6-ci/).
 
 ## Show the levels of seriousness (severity)
 

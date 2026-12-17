@@ -43,7 +43,7 @@ A guest wants to leave the room later than usual:
 }
 ```
 
-`isError` is part of MCP. The names `errorCategory` and `isRetryable` come from the exam guide. In your own tools they are an agreement between you and your agent.
+`isError` is part of MCP. The names `errorCategory` and `isRetryable` come from the exam guide, which also writes the second one as `retriable`. In your own tools they are an agreement between you and your agent.
 
 In the Claude API the field has another spelling: `"is_error": true` inside the `tool_result` block.
 

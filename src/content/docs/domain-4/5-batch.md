@@ -47,6 +47,7 @@ You send a list of requests. Each one has its own `custom_id`:
 }
 ```
 
+- The API does not send you the results. Ask for the status from time to time (**polling**). `processing_status` is first `in_progress`, then `ended`, and then you can take the results. `ended` does not mean that every request succeeded.
 - The results come in **any order**. Find the right one by `custom_id` and not by its position.
 - One batch can have up to 100,000 requests or 256 MB.
 - You cannot change a batch after you have sent it.
@@ -56,7 +57,7 @@ You send a list of requests. Each one has its own `custom_id`:
 Each request runs once. If Claude wants to call **your** tool, the request ends, and nobody runs the tool. So an agent that uses your tools in a loop does not fit into a batch.
 
 :::note[On the exam and in the product now]
-Exam Guide v1.0 says simply that a batch has no **multi-turn tool calling**. Today Anthropic's own server tools, such as web search, do work in a batch. Your own tools still do not.
+Exam Guide v1.2 says simply that a batch has no **multi-turn tool calling**. Today Anthropic's own server tools, such as web search, do work in a batch. Your own tools still do not.
 :::
 
 ## How often to send a batch

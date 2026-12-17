@@ -51,7 +51,7 @@ One star stays inside one folder. Two stars go through any number of folders. Th
 | A procedure that you start yourself | A skill |
 
 :::note[On the exam and in the product now]
-Exam Guide v1.0 says that such a rule is loaded only when Claude **edits** a matching file. In the current version it is also loaded when Claude reads one.
+Exam Guide v1.2 says that such a rule is loaded only when Claude **edits** a matching file. In the current version it is also loaded when Claude reads one.
 :::
 
 ## Traps

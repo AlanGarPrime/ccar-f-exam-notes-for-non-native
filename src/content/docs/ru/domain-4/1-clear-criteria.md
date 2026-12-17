@@ -33,7 +33,7 @@ Claude был уверен, что каждое замечание важное,
 - Test data that breaks the rules on purpose
 ```
 
-В Claude Code такие правила для проверок хранят в файле `REVIEW.md`.
+В Claude Code такие правила для проверок хранят в файле `REVIEW.md`. Подробнее в [3.6](../../domain-3/6-ci/).
 
 ## Покажи уровни серьёзности (severity)
 

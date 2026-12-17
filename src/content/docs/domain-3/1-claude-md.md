@@ -7,6 +7,10 @@ sources:
     url: https://code.claude.com/docs/en/memory
   - title: Settings files and precedence
     url: https://code.claude.com/docs/en/settings
+  - title: Configure permissions
+    url: https://code.claude.com/docs/en/permissions
+  - title: Automate actions with hooks
+    url: https://code.claude.com/docs/en/hooks-guide
   - title: Best practices for Claude Code
     url: https://code.claude.com/docs/en/best-practices
 ---
@@ -44,15 +48,34 @@ All files are **joined** into one text (**concatenated**). No file wins. If the 
 
 `settings.json` works differently. It has a strict order: organization, command line, local, project, user. The first one that sets a value wins.
 
-## Instructions are not a guarantee
+## Instruction, permission or hook
 
-Claude tries to follow `CLAUDE.md`, but nothing forces it. If a rule must always work, use something that does not depend on the model: `permissions.deny` in the settings, or a hook. See [1.5 Hooks](../../domain-1/5-hooks/).
+Claude tries to follow `CLAUDE.md`, but nothing forces it. Permissions and hooks are different: Claude Code applies them itself, whatever the model decides (**enforced configuration**). So first decide what kind of rule you have.
+
+| Your rule | Example | Where to put it |
+| --- | --- | --- |
+| **A preference** | "Write short commit messages" | `CLAUDE.md` |
+| **A ban** | "Never run `git push`" | `permissions.deny` in the settings |
+| **Something that must happen each time** | "Format each file after a change" | A hook |
+
+The ban for the whole team goes into `.claude/settings.json` in git:
+
+```json
+{
+  "permissions": {
+    "deny": ["Bash(git push *)"]
+  }
+}
+```
+
+`deny` is stronger than `allow`. But the rule compares the text of the command: `git -C . push` does the same thing and does not match. If a ban has a condition, for example an amount, check it in a `PreToolUse` hook. See [1.5 Hooks](../../domain-1/5-hooks/).
 
 ## A large file
 
 Keep the file under about 200 lines. Claude follows a long file less reliably, and it takes space in every session.
 
 - A line like `@docs/testing.md` adds another file. This makes the text easier to manage but **does not save context**: both files are loaded together.
+- If the project has several packages, each package can have its own `CLAUDE.md` with only the standards it needs. For example, `packages/api/CLAUDE.md` contains the line `@../../standards/api.md`.
 - Files in `.claude/rules/` divide rules by subject. They save context only if they have `paths`. See [3.3](../3-path-rules/).
 - A long procedure belongs in a skill. See [3.2](../2-skills/).
 
@@ -66,4 +89,5 @@ On the exam, `/memory` is the command that shows which instruction files are in 
 - **"Put the team's rules in `CLAUDE.local.md`."** Wrong. This file is personal.
 - **"The file closer to the code wins."** Wrong. The files are joined, and Claude may choose either rule.
 - **"Divide `CLAUDE.md` with `@` imports to save context."** Wrong. Everything is loaded at once.
-- **"Write NEVER in capital letters, then it is guaranteed."** Wrong. Use settings or a hook.
+- **"Write NEVER in capital letters, then it is guaranteed."** Wrong. Use permissions or a hook.
+- **"Make a hook for every rule, it is safer."** Wrong. A preference belongs in `CLAUDE.md`.

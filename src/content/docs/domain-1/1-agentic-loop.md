@@ -80,7 +80,7 @@ Rules for the reply:
 | `model_context_window_exceeded` | The context window is full | Treats the answer as cut off |
 
 :::note[On the exam]
-Exam Guide v1.0 names only `tool_use` and `end_turn`. The other values are useful in real work.
+Exam Guide v1.2 names only `tool_use` and `end_turn`. The other values are useful in real work.
 :::
 
 ## The loop in the Agent SDK

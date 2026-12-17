@@ -41,8 +41,8 @@ ui:
   topicNotePlaceholder: Что хочешь запомнить
   topicPhrases: Фразы, которые пригодятся в этой теме
   topicSources: Проверить по документации
-  topicExamNote: Сведения об экзамене на этой странице — из вторых рук. Официальный exam guide мы не видели.
-  topicExamLink: Откуда наши сведения
+  topicExamNote: Тема и термины взяты из официального exam guide, версия 1.2. Объяснения и ловушки наши.
+  topicExamLink: Об экзамене
 
 groups:
   constraints: Ограничения, которые отсекают варианты

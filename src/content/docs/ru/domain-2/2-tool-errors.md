@@ -35,7 +35,7 @@ description: Как инструмент сообщает о сбое, чтоб�
 }
 ```
 
-Поле `isError` есть в самом MCP. А имена `errorCategory` и `isRetryable` взяты из exam guide. В своих инструментах это твоя договорённость с агентом.
+Поле `isError` есть в самом MCP. А имена `errorCategory` и `isRetryable` взяты из exam guide, причём второе там встречается и как `retriable`. В своих инструментах это твоя договорённость с агентом.
 
 В Claude API поле пишется иначе: `"is_error": true` внутри блока `tool_result`.
 

@@ -52,7 +52,7 @@ The line `tax = 0.2` appears in three functions, and you need to change one of t
 Write replaces everything. If you give it one line, the file will have one line.
 
 :::note[On the exam]
-Exam Guide v1.0 names one fallback when the text is not unique: **Read + Write**. In real work, first make `old_string` longer, because that is cheaper. In both cases start with Edit.
+Exam Guide v1.2 names one fallback when the text is not unique: **Read + Write**. In real work, first make `old_string` longer, because that is cheaper. In both cases start with Edit.
 :::
 
 ## Study a large project step by step
@@ -65,7 +65,7 @@ A user sees the message "Card declined", and you want to know why.
 4. Read the next file in the chain. Use Grep if it is not clear where a function is.
 5. Stop when you have the answer.
 
-You open 4 files and not 400. Everything that you read stays in the context and costs attention. The exam calls this **incremental codebase understanding**.
+You open 4 files and not 400. Everything that you read stays in the context and costs attention. The exam guide calls this building your understanding **incrementally**.
 
 ## When a function has a second name
 

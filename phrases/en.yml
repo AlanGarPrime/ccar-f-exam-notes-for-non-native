@@ -42,8 +42,8 @@ ui:
   topicNotePlaceholder: What you want to remember
   topicPhrases: Phrases that help with this topic
   topicSources: Check it in the documentation
-  topicExamNote: What this page says about the exam is second-hand. We have not seen the official exam guide.
-  topicExamLink: Where our information comes from
+  topicExamNote: The topic and the exam terms follow the official exam guide, version 1.2. The explanations and traps are ours.
+  topicExamLink: About the exam
 
 groups:
   constraints: Limits that remove options
