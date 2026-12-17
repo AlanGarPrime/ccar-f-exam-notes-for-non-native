@@ -1,0 +1,46 @@
+---
+import Default from '@astrojs/starlight/components/MarkdownContent.astro';
+import { loadPhrases } from '../lib/phrases';
+import { loadTopics } from '../lib/topics';
+import TopicTools from './TopicTools.astro';
+
+const { entry, locale } = Astro.locals.starlightRoute;
+const { ui } = await loadPhrases(locale ?? 'en');
+const page = locale && entry.id.startsWith(`${locale}/`) ? entry.id.slice(locale.length + 1) : entry.id;
+const topic = (await loadTopics(locale)).find(({ path }) => path === `${page}/`);
+---
+
+<Default><slot /></Default>
+{topic && <TopicTools topic={topic} />}
+
+<template id="done-mark"><span class="done-mark" role="img" aria-label={ui.topicDone}>✓</span></template>
+
+<script>
+	import { isDone, watch } from '../lib/store';
+
+	const mark = document.querySelector<HTMLTemplateElement>('#done-mark')!;
+	const links = [...document.querySelectorAll<HTMLAnchorElement>('nav.sidebar a, [data-topics] a')];
+
+	// A tick next to every finished topic in the menu and in the list of topics.
+	const render = () => {
+		for (const link of links) {
+			const [, domain, number] = link.pathname.match(/\/domain-(\d)\/(\d)-[^/]+\/$/) ?? [];
+			if (!domain) continue;
+			link.querySelector('.done-mark')?.remove();
+			if (isDone(`topic-${domain}-${number}`)) link.append(mark.content.cloneNode(true));
+		}
+	};
+	watch(render);
+	document.addEventListener('marks-changed', render);
+</script>
+
+<style is:global>
+	.done-mark {
+		margin-inline-start: 0.4em;
+		font-weight: 700;
+		color: var(--learned);
+	}
+	[aria-current='page'] .done-mark {
+		color: inherit;
+	}
+</style>

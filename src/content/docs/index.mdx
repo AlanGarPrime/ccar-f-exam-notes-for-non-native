@@ -1,0 +1,46 @@
+---
+title: Exam English for CCAR-F
+description: Phrases that decide the answer in Claude Certified Architect – Foundations questions, explained for people who do not speak English as a first language.
+tableOfContents: false
+sidebar:
+  label: How to read a question
+next:
+  label: Open the phrases
+---
+
+You can know the architecture and still lose a point because of one phrase. Words like *unless*, *must hold* or *up to* decide which option is right. This site explains such phrases in plain language, with an example and advice on what to check in the question.
+
+[Open the list of phrases](phrases/) or [the notes on exam topics](topics/).
+
+## How to read a question
+
+We wrote this question for practice. The marked words decide the answer.
+
+<div class="question not-content" lang="en" dir="ltr">
+  <p>A release agent publishes packages. CLAUDE.md <mark>already</mark> says to run the tests first, but <mark>one in fifty</mark> releases goes out untested. This rule <mark>must hold on every run</mark>. What should the team change?</p>
+  <ol>
+    <li>Write the rule in CLAUDE.md in stronger words.</li>
+    <li>Add a hook that blocks publishing until the tests have passed.</li>
+    <li>Look through some releases every Friday to find untested ones.</li>
+    <li>Use a larger model, <mark>since</mark> larger models always follow instructions.</li>
+  </ol>
+</div>
+
+1. **Start with the last sentence.** It tells you what to choose. Here the team must change the setup, not look for old mistakes. Option C finds untested releases only after they are out.
+2. **Mark the limits and remove options.** *Already* means that the instruction did not help, so option A repeats what failed. *Must hold on every run* asks for a guarantee, and a prompt does not give one.
+3. **Compare how often the error happens with what it costs.** *One in fifty* is only 2%, but an untested release is expensive. You need a strict mechanism: code, a hook or permissions.
+4. **Split each option into an action and a reason.** In option D the reason is false. Larger models do not always follow instructions.
+
+The answer is B. The hook runs every time and does not depend on what the model decides.
+
+## About this site
+
+This is an unofficial project. It is not connected with Anthropic. All example sentences were written for this site. It does not contain questions from the real exam or from practice tests.
+
+**Technical facts** were checked against Anthropic's documentation in December 2026, and each topic links to it.
+
+**What we say about the exam** is second-hand: the list of topics, the terms and the notes "On the exam". We have not seen the official exam guide. We know it from two free courses that describe it, [AI Cert Guides](https://aicertguides.com/learn) and [CertSafari](https://www.certsafari.com/anthropic/claude-certified-architect-foundations/learn). They are independent projects and are not connected with this site. Both have full lessons and practice tests.
+
+Your marks and notes stay in your browser.
+
+You may copy, translate and change the texts under the [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) license if you name the source.

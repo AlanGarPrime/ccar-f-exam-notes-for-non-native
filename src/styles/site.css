@@ -1,0 +1,60 @@
+/* English exam text is set in a serif, explanations in a sans: two languages, two voices. */
+:root {
+	--sl-font: 'Onest Variable';
+	--font-english: 'Literata Variable', Georgia, 'Times New Roman', serif;
+	--anchor-offset: calc(var(--sl-nav-height) + 1rem);
+
+	--sl-color-accent-low: #16294f;
+	--sl-color-accent: #3d6fd6;
+	--sl-color-accent-high: #b9cffb;
+
+	--marker: #6b5600;
+	--marker-text: #fff6cf;
+	--learned: #4cb782;
+	--field-border: #6d7482;
+}
+:root[data-theme='light'] {
+	--sl-color-accent-low: #dce7fd;
+	--sl-color-accent: #1d4fb8;
+	--sl-color-accent-high: #14367d;
+
+	--marker: #ffe66b;
+	--marker-text: #1a1a1a;
+	--learned: #1c7a4b;
+	--field-border: #7d8592;
+}
+
+/* The phrase page shows two columns and needs more room than plain text. */
+:root:has(.phrase-list) {
+	--sl-content-width: 62rem;
+}
+
+/* From this width the phrase filters stick to the top and cover part of the page. */
+@media (min-width: 50rem) {
+	:root {
+		--anchor-offset: calc(var(--sl-nav-height) + 10.5rem);
+	}
+}
+
+mark {
+	padding: 0.05em 0.15em;
+	margin-inline: -0.15em;
+	color: var(--marker-text);
+	background: var(--marker);
+	border-radius: 0.15em;
+	box-decoration-break: clone;
+	-webkit-box-decoration-break: clone;
+}
+
+.question {
+	padding: 1.5rem clamp(1rem, 4vw, 2rem);
+	font-family: var(--font-english);
+	font-size: 1.125rem;
+	line-height: 1.65;
+	color: var(--sl-color-white);
+	border: 1px solid var(--field-border);
+	border-radius: 0.5rem;
+}
+.question ol {
+	list-style: upper-alpha;
+}

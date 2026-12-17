@@ -1,0 +1,46 @@
+---
+title: Английский для экзамена CCAR-F
+description: Фразы, от которых зависит ответ в вопросах Claude Certified Architect – Foundations, с объяснением на русском.
+tableOfContents: false
+sidebar:
+  label: Как читать вопрос
+next:
+  label: Открыть фразы
+---
+
+Можно знать архитектуру и потерять балл из-за одной фразы. Слова вроде *unless*, *must hold* или *up to* решают, какой вариант верный. Здесь такие фразы объяснены по-русски, с примером и подсказкой, что проверить в вопросе.
+
+[Открыть список фраз](phrases/) или [конспекты по темам](topics/).
+
+## Как читать вопрос
+
+Этот вопрос мы придумали для тренировки. Отмеченные слова решают, какой ответ верный.
+
+<div class="question not-content" lang="en" dir="ltr">
+  <p>A release agent publishes packages. CLAUDE.md <mark>already</mark> says to run the tests first, but <mark>one in fifty</mark> releases goes out untested. This rule <mark>must hold on every run</mark>. What should the team change?</p>
+  <ol>
+    <li>Write the rule in CLAUDE.md in stronger words.</li>
+    <li>Add a hook that blocks publishing until the tests have passed.</li>
+    <li>Look through some releases every Friday to find untested ones.</li>
+    <li>Use a larger model, <mark>since</mark> larger models always follow instructions.</li>
+  </ol>
+</div>
+
+1. **Начни с последнего предложения.** Оно говорит, что выбирать. Здесь нужно изменить настройку, а не искать старые ошибки. Вариант C находит релизы без тестов, когда они уже вышли.
+2. **Отметь ограничения и вычеркни варианты.** *Already* значит, что инструкция уже не помогла, поэтому вариант A повторяет то, что не сработало. *Must hold on every run* требует гарантии, а промпт её не даёт.
+3. **Сравни, как часто случается ошибка и сколько она стоит.** *One in fifty* — это всего 2%, но релиз без тестов обходится дорого. Нужен жёсткий механизм: код, хук или permissions.
+4. **Раздели каждый вариант на действие и обоснование.** В варианте D обоснование ложное. Большие модели не всегда следуют инструкциям.
+
+Ответ B. Хук срабатывает каждый раз и не зависит от решения модели.
+
+## О сайте
+
+Это неофициальный проект, он не связан с Anthropic. Все примеры написаны специально для сайта. Вопросов с настоящего экзамена и из учебных тестов здесь нет.
+
+**Технические факты** сверены с документацией Anthropic в декабре 2026 года, ссылки есть под каждой темой.
+
+**Сведения об экзамене** — из вторых рук: это список тем, термины и пометки «На экзамене». Официальный exam guide мы не видели и знаем его по двум бесплатным курсам, которые его описывают: [AI Cert Guides](https://aicertguides.com/learn) и [CertSafari](https://www.certsafari.com/anthropic/claude-certified-architect-foundations/learn). Это независимые проекты, с нашим сайтом они не связаны. На обоих есть полные уроки и тесты для тренировки.
+
+Твои отметки и заметки остаются в твоём браузере.
+
+Тексты можно копировать, переводить и менять по лицензии [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ru), если указать источник.

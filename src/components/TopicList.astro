@@ -1,0 +1,70 @@
+---
+import { loadPhrases } from '../lib/phrases';
+import { link, loadTopics } from '../lib/topics';
+
+interface Props {
+	domain: string;
+}
+
+const { locale } = Astro.locals.starlightRoute;
+const { ui } = await loadPhrases(locale ?? 'en');
+const topics = (await loadTopics(locale)).filter((topic) => topic.domain === Astro.props.domain);
+const count = (done: number) =>
+	ui.topicProgress.replace('{done}', String(done)).replace('{total}', String(topics.length));
+---
+
+<div class="topic-list not-content" data-topics={topics.map((topic) => topic.id).join(' ')}>
+	<p role="status" data-count data-text={ui.topicProgress}>{count(0)}</p>
+	<ol>
+		{topics.map((topic) => (
+			<li>
+				<a href={link(topic.path, locale)}>{topic.title}</a>
+				<p>{topic.description}</p>
+			</li>
+		))}
+	</ol>
+</div>
+
+<script>
+	import { isDone, watch } from '../lib/store';
+
+	for (const list of document.querySelectorAll<HTMLElement>('.topic-list')) {
+		const ids = list.dataset.topics!.split(' ');
+		const count = list.querySelector<HTMLElement>('[data-count]')!;
+		watch(() => {
+			count.textContent = count.dataset
+				.text!.replace('{done}', String(ids.filter(isDone).length))
+				.replace('{total}', String(ids.length));
+		});
+	}
+</script>
+
+<style>
+	[data-count] {
+		font-size: var(--sl-text-sm);
+		font-variant-numeric: tabular-nums;
+		color: var(--sl-color-gray-2);
+	}
+	ol {
+		margin-block: 0.5rem 0;
+		padding: 0;
+		list-style: none;
+	}
+	li {
+		padding-block: 1rem;
+		border-block-end: 1px solid var(--sl-color-hairline);
+	}
+	a {
+		font-size: 1.125rem;
+		font-weight: 600;
+		color: var(--sl-color-text-accent);
+		text-decoration: none;
+	}
+	a:hover {
+		text-decoration: underline;
+	}
+	li p {
+		margin-block-start: 0.25rem;
+		line-height: 1.5;
+	}
+</style>

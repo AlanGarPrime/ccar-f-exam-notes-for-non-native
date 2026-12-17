@@ -1,0 +1,526 @@
+# The base file. Every other language builds on it.
+#
+# phrase   the words as they appear in a question
+# group    one of the keys under "groups"
+# meaning  plain English, short words
+# example  an original sentence; *asterisks* mark the phrase
+# check    what to do when you meet the phrase in a question
+#
+# Never copy sentences from exam questions, real ones or from practice tests. Write your own.
+
+ui:
+  search: Find a phrase
+  searchHint: "For example: unless, hold, up to"
+  groupAll: All groups
+  groupLabel: Group
+  show: Show
+  showAll: All
+  showTodo: Still learning
+  showDone: Learned
+  hideMeanings: Hide meanings
+  reveal: Show meaning
+  markLearned: Learned
+  addNote: Add note
+  noteLabel: Your note
+  notePlaceholder: A translation, a memory trick, a question where you met it
+  check: In a question
+  progress: "{done} of {total} learned"
+  empty: No phrases match. Clear the search or choose another group.
+  clear: Clear filters
+  backupTitle: Your progress stays in this browser
+  backupText: There is no account and nothing is sent to a server. To move to another device, save a file here and open it there.
+  export: Save to file
+  import: Open file
+  imported: "Done. Learned phrases: {learned}. Finished topics: {topics}. Notes: {notes}."
+  importError: This file is not a progress file from this site. Nothing was changed.
+  storageError: Your browser blocks storage for this site. Marks and notes will be lost when you close the page.
+  untranslated: Not translated yet
+  phraseTopics: Topics
+  topicProgress: "{done} of {total} finished"
+  topicDone: finished
+  topicMark: I have finished this topic
+  topicNotePlaceholder: What you want to remember
+  topicPhrases: Phrases that help with this topic
+  topicSources: Check it in the documentation
+  topicExamNote: What this page says about the exam is second-hand. We have not seen the official exam guide.
+  topicExamLink: Where our information comes from
+
+groups:
+  constraints: Limits that remove options
+  numbers: Time, frequency and capacity
+  evidence: Evidence and confidence
+  question: What the question asks
+  connectors: Words that join two ideas
+  verbs: Verbs and work slang
+  grammar: Sentence patterns
+
+phrases:
+  # ---------- Limits that remove options ----------
+  will-not:
+    phrase: will not / refuse to
+    group: constraints
+    meaning: a firm no, this option is closed
+    example: "The legal team *will not* let customer data leave the EU."
+    check: Drop every option that needs this action, even if it is the best one technically.
+  only-covers:
+    phrase: only covers X / is limited to X
+    group: constraints
+    meaning: this and nothing else
+    example: "The licence *only covers* one office."
+    check: Drop options that need something outside X.
+  leave-as-is:
+    phrase: leave as is
+    group: constraints
+    meaning: do not change or move it
+    example: "*Leave* the old database *as is*."
+    check: Options that change or move it are out. Options that only read it are still possible.
+  must-not:
+    phrase: must not
+    group: constraints
+    meaning: it is forbidden
+    example: "The test copy *must not* send real emails."
+    check: "Drop options that do it. Do not confuse it with \"need not\", which means \"it is not required\"."
+  regardless-of:
+    phrase: regardless of
+    group: constraints
+    meaning: it does not depend on this
+    example: "The audit log must be written *regardless of* what the model decides."
+    check: Drop solutions that depend on the thing named after the phrase.
+  without-exception:
+    phrase: without exception / on every run / must hold
+    group: constraints
+    meaning: a guarantee is required
+    example: "Every export must be encrypted, *without exception*."
+    check: A prompt or CLAUDE.md is not enough. Look for a hook, code or permissions.
+  unless:
+    phrase: unless …
+    group: constraints
+    meaning: except when this condition is true
+    example: "Do not restart the server *unless* the light is red."
+    check: Check whether the scenario meets the condition.
+  already-tried:
+    phrase: already / for the third time / to no avail
+    group: constraints
+    meaning: it was tried and did not help
+    example: "The team has *already* rewritten the text, *to no avail*."
+    check: Drop options that do more of the same.
+  the-only-tool:
+    phrase: the only X is …
+    group: constraints
+    meaning: there are no others
+    example: "*The only* tool on this server *is* a calendar."
+    check: Drop options that need something the team does not have.
+
+  # ---------- Time, frequency and capacity ----------
+  within-n-hours:
+    phrase: within N hours of X
+    group: numbers
+    meaning: the clock starts at X
+    example: "We answer *within 3 days of* your email."
+    check: Count from X. The time before the work starts is part of the limit.
+  up-to:
+    phrase: up to / can take up to
+    group: numbers
+    meaning: this is the maximum
+    example: "A batch *can take up to* 24 hours."
+    check: Plan for the maximum, not for the usual time.
+  worst-case:
+    phrase: worst case / slack / headroom
+    group: numbers
+    meaning: the slowest possible run / spare time / spare capacity
+    example: "In the *worst case* the train is an hour late, so leave some *slack*."
+    check: An option with no spare time fails at the first delay.
+  around-the-clock:
+    phrase: around the clock
+    group: numbers
+    meaning: day and night, without a break
+    example: "The help desk works *around the clock*."
+    check: There is no quiet hour. Do not plan work for a time when nobody uses the system.
+  a-fifth:
+    phrase: a fifth / one in fifty
+    group: numbers
+    meaning: 20% / 2%
+    example: "*One in fifty* invoices arrives as a photo."
+    check: How often it happens decides whether a new mechanism is worth building.
+  within-the-n:
+    phrase: within the N
+    group: numbers
+    meaning: inside this limit
+    example: "The report must stay *within the* ten-page limit."
+    check: Add up the numbers yourself.
+  whichever-first:
+    phrase: whichever comes first
+    group: numbers
+    meaning: the limit that is reached earlier
+    example: "The key works for 30 days or 1,000 requests, *whichever comes first*."
+    check: Take the earlier of the two limits, not the later one.
+  cope-with:
+    phrase: can cope with / can absorb
+    group: numbers
+    meaning: can handle the extra work
+    example: "Two people *can cope with* the extra calls until Friday."
+    check: A temporary manual solution is possible. Look at how long it may last.
+  fortnight:
+    phrase: fortnight / overnight / nightly
+    group: numbers
+    meaning: two weeks / during one night / every night
+    example: "Prices change *overnight*, but the list is printed once a *fortnight*."
+    check: Count the days. A fortnight is 14 days, so the next change may be far away.
+
+  # ---------- Evidence and confidence ----------
+  on-the-strength-of:
+    phrase: on the strength of
+    group: evidence
+    meaning: because of this evidence, which is often weak
+    example: "They bought the tool *on the strength of* one good review."
+    check: Ask whether this evidence is enough for the decision.
+  so-far:
+    phrase: so far / in practice
+    group: evidence
+    meaning: it has happened until now, but nobody promises it
+    example: "*So far* the letters have always come in the right order."
+    check: Do not build on it. The past is not a promise.
+  plausible:
+    phrase: plausible
+    group: evidence
+    meaning: it looks right but may be wrong
+    example: "The address looks *plausible*, but there is no such street."
+    check: You cannot see the error in the output. Look for an outside check.
+  calibrated:
+    phrase: calibrated
+    group: evidence
+    meaning: tested against known answers
+    example: "The scanner was *calibrated* with printed tickets, not with photos."
+    check: Ask which data was used. For a new kind of input the score means little until it is calibrated again.
+  at-face-value:
+    phrase: take at face value
+    group: evidence
+    meaning: to believe something without checking it
+    example: "Do not *take* the score *at face value*."
+    check: The number or the claim needs a check. Look for an option that adds one.
+  side-with:
+    phrase: side with / give preference to
+    group: evidence
+    meaning: to choose one of two sides
+    example: "When two maps disagree, the app *sides with* the older one."
+    check: Nobody has shown that this side is right. Look for an option that shows the conflict.
+  contradict:
+    phrase: contradict each other / are at odds
+    group: evidence
+    meaning: both cannot be true
+    example: "The two timetables *contradict each other*."
+    check: Do not choose one silently. Look for an option that keeps both and marks the conflict.
+  by-the-time:
+    phrase: by the time
+    group: evidence
+    meaning: when this happens, it is already late
+    example: "*By the time* the report is ready, the wrong prices are online."
+    check: The signal comes too late. Look for a check that runs earlier.
+
+  # ---------- What the question asks ----------
+  do-first:
+    phrase: What should the team do first?
+    group: question
+    meaning: choose the step that comes before the others
+    example: "The site shows wrong prices right now. *What should the team do first?*"
+    check: Stop the damage that is happening now. Improvements come later.
+  fix-the-cause:
+    phrase: fix the cause
+    group: question
+    meaning: remove the reason, not the symptom
+    example: "Which change would *fix the cause* of the slow replies?"
+    check: A check added after the problem only treats the symptom.
+  guarantee-enforce:
+    phrase: guarantee / enforce
+    group: question
+    meaning: to make sure that it happens every time
+    example: "Which setting *guarantees* that the rule is followed?"
+    check: "The mechanism must not depend on the model: a hook, code or permissions."
+  reliably:
+    phrase: reliably
+    group: question
+    meaning: it works every time you run it, not only sometimes
+    example: "How can the team *reliably* stop passwords from getting into the code?"
+    check: If an error is expensive, this usually means code or a hook. If only the format varies, a prompt with examples can be enough.
+  most-likely:
+    phrase: most likely
+    group: question
+    meaning: the most probable cause or result
+    example: "What is the *most likely* reason that the agent picked the wrong tool?"
+    check: Choose the most probable cause, not every possible one. Nobody asks for a guarantee.
+  most-effectively:
+    phrase: most effectively
+    group: question
+    meaning: in the way that solves most of the problem
+    example: "Which change *most effectively* reduces false alarms?"
+    check: Prefer the option that removes the whole problem, not a part of it.
+  lowest-cost:
+    phrase: at the lowest cost
+    group: question
+    meaning: the cheapest option that still meets every requirement
+    example: "How can the school translate its archive *at the lowest cost*?"
+    check: First drop the options that break a requirement. Then compare prices.
+  while-still:
+    phrase: while still / without hurting
+    group: question
+    meaning: improve one thing and do not make the other worse
+    example: "Shorten the answers *while still* naming the source."
+    check: Look at both results. An option that improves one and harms the other is wrong.
+  which-two:
+    phrase: Which two … together (Select 2)
+    group: question
+    meaning: you need a pair that covers everything
+    example: "*Which two* changes *together* meet both requirements?"
+    check: Each answer should meet a different requirement. Two answers for the same one are a trap.
+  how-respond:
+    phrase: How should X respond to …?
+    group: question
+    meaning: the right answer may be to say no
+    example: "*How should* the team lead *respond to* a request to share one password?"
+    check: You do not have to choose an option that does what was asked.
+  give-up:
+    phrase: What does X give up?
+    group: question
+    meaning: what stops being possible
+    example: "*What does* the team *give up* if it turns the logs off?"
+    check: Name what is lost in this setup, not a general benefit.
+
+  # ---------- Words that join two ideas ----------
+  since-because:
+    phrase: since / because
+    group: connectors
+    meaning: here comes the reason
+    example: "Use a hook, *since* hooks make the model smarter."
+    check: "The action can be right while the reason is false, as in this example. Check both halves."
+  so-that:
+    phrase: so that
+    group: connectors
+    meaning: here comes the goal
+    example: "Add a second agent *so that* the reports are always correct."
+    check: A nice goal can hide a problem that is still not solved.
+  rather-than:
+    phrase: rather than / instead of
+    group: connectors
+    meaning: in place of
+    example: "Block the call in a hook *rather than* in the prompt."
+    check: "\"A rather than B\" means that A was chosen."
+  ahead-of:
+    phrase: ahead of
+    group: connectors
+    meaning: before, with higher priority
+    example: "Send security reports *ahead of* style comments."
+    check: Both are sent, and A goes first. It does not mean "instead of".
+  alongside:
+    phrase: alongside
+    group: connectors
+    meaning: next to, in addition to
+    example: "Keep the paper form *alongside* the new app."
+    check: The old one stays. Its problems stay too.
+  on-paper:
+    phrase: on paper
+    group: connectors
+    meaning: in theory
+    example: "*On paper*, a larger context window solves this."
+    check: Nobody measured the result. Look for proof.
+  whichever:
+    phrase: whichever / whatever
+    group: connectors
+    meaning: no matter which one
+    example: "*Whichever* subagent finishes first, the report must cover all three topics."
+    check: The main point is usually at the end of the sentence.
+
+  # ---------- Verbs and work slang ----------
+  enforcement-grade:
+    phrase: enforcement-grade
+    group: verbs
+    meaning: it works no matter what the model decides
+    example: "Access to salaries needs an *enforcement-grade* control."
+    check: Look for a hook, permissions or code, not a prompt.
+  gate:
+    phrase: gate / prerequisite gate
+    group: verbs
+    meaning: a check in code that must pass before the next step
+    example: "A *prerequisite gate* stops the release until the tests pass."
+    check: Choose it when the order of the steps is mandatory.
+  round-trip:
+    phrase: round trip
+    group: verbs
+    meaning: one exchange, there and back
+    example: "Each question to the server is one more *round trip*."
+    check: Fewer round trips mean less time and fewer tokens.
+  hop:
+    phrase: hop
+    group: verbs
+    meaning: one handover between agents or steps
+    example: "The date was right at the first *hop* and wrong at the third."
+    check: Look at what is lost at each hop.
+  re-delegate:
+    phrase: re-delegate
+    group: verbs
+    meaning: to give the subtask out again
+    example: "The coordinator finds a gap and *re-delegates* the search."
+    check: The coordinator does this, not the subagent.
+  surface:
+    phrase: surface
+    group: verbs
+    meaning: to show something openly; also, to come to light during the work
+    example: "The agent should *surface* the conflict, not choose one value silently."
+    check: "\"Surface a problem\" means show it. \"A problem surfaced\" means it appeared."
+  land:
+    phrase: land
+    group: verbs
+    meaning: to get into the code or take effect
+    example: "The fix must *land* before the nightly run."
+    check: Ask what still works in the old way until that moment.
+  carry:
+    phrase: carry / carry forward
+    group: verbs
+    meaning: to keep something when you pass the work on
+    example: "The summary must *carry forward* the order number."
+    check: The next step does not know the facts that were not carried forward.
+  drop:
+    phrase: drop
+    group: verbs
+    meaning: to lose something on the way
+    example: "The summary *dropped* the exact amounts."
+    check: It often describes a loss during a summary or a handover.
+  hold:
+    phrase: hold
+    group: verbs
+    meaning: to stay true (about a rule)
+    example: "The rule must *hold* even in long sessions."
+    check: "\"Must hold\" asks for a guarantee."
+  pull-into:
+    phrase: pull into (a session)
+    group: verbs
+    meaning: to load into the context
+    example: "The agent *pulled* 40 files *into the session*."
+    check: Everything that is pulled in uses up the context.
+  spend-context:
+    phrase: spend (context)
+    group: verbs
+    meaning: to use up tokens
+    example: "Do not *spend context* on raw logs."
+    check: Prefer options that keep the main context small.
+  set-the-scope:
+    phrase: set the scope / draw the line
+    group: verbs
+    meaning: to limit the area of work
+    example: "*Set the scope* to one folder."
+    check: Look for an option with a clear area to search.
+  shape:
+    phrase: shape
+    group: verbs
+    meaning: to influence how something turns out
+    example: "The first answer *shapes* every later step."
+    check: If one result influences another, the steps are not independent.
+  tangle:
+    phrase: tangle
+    group: verbs
+    meaning: to mix changes that are not related
+    example: "This commit *tangles* new colours with a security fix."
+    check: The usual answer is to separate them.
+  misfire:
+    phrase: misfire
+    group: verbs
+    meaning: to start at the wrong moment
+    example: "The skill *misfires* on ordinary questions."
+    check: "Look at the trigger first: the description or the matcher."
+  slip-through:
+    phrase: slip through
+    group: verbs
+    meaning: to pass without being noticed
+    example: "Two wrong totals *slipped through* the review."
+    check: These are missed errors, so think about recall.
+  page:
+    phrase: page
+    group: verbs
+    meaning: to call the person on duty urgently
+    example: "The alert *pages* the engineer on duty at night."
+    check: It fits only problems that cannot wait until morning.
+  raise:
+    phrase: raise
+    group: verbs
+    meaning: to report a problem or ask a question about it
+    example: "A reviewer *raised* a concern about the new tool."
+    check: Here it does not mean "increase".
+  lodge:
+    phrase: lodge
+    group: verbs
+    meaning: to submit officially
+    example: "The customer *lodged* a complaint on Monday."
+    check: A time limit may start from this date.
+  hold-up:
+    phrase: hold up
+    group: verbs
+    meaning: to make something wait
+    example: "One missing signature *holds up* the whole order."
+    check: Somebody is waiting, so slow processing in the background does not fit.
+  earn-its-place:
+    phrase: earn its place
+    group: verbs
+    meaning: to be worth the cost
+    example: "A button that nobody presses does not *earn its place*."
+    check: Compare how often it is needed with the cost of building it.
+  fall-back:
+    phrase: fall back to / a fallback
+    group: verbs
+    meaning: to use a simpler way when the main one does not work
+    example: "When the scanner is offline, the staff *fall back to* paper forms."
+    check: It is a reserve. Try the main way first.
+  route:
+    phrase: route / routing
+    group: verbs
+    meaning: to decide where each item goes
+    example: "*Route* low-confidence fields to a person."
+    check: "Find the rule that decides who gets the item: the automation or a person."
+  spell-out:
+    phrase: spell out / make explicit
+    group: verbs
+    meaning: to write down something that was only meant
+    example: "*Spell out* how the total was calculated."
+    check: Code and people can check what is written. They cannot check what is only meant.
+
+  # ---------- Sentence patterns ----------
+  nothing-until:
+    phrase: Nothing X until Y
+    group: grammar
+    meaning: X happens only after Y
+    example: "*Nothing* is printed *until* the editor signs."
+    check: The process blocks. X waits for Y.
+  only-after:
+    phrase: X only after Y
+    group: grammar
+    meaning: the limit is on X
+    example: "Delete the backup *only after* the copy is tested."
+    check: Put the gate on X and let it check Y.
+  never-unless:
+    phrase: never … not … unless …
+    group: grammar
+    meaning: if the condition is false, the action is not needed
+    example: "*Never* retry *unless* the error is temporary."
+    check: "Say it as one positive sentence: retry only if the error is temporary."
+  preposition-end:
+    phrase: the folder the script looks in
+    group: grammar
+    meaning: the folder in which the script looks
+    example: "Clean *the folder* the script *looks in*."
+    check: "Move the small word back to its place: the script looks in the folder."
+  missing-which:
+    phrase: the copy the script has made
+    group: grammar
+    meaning: "the word \"which\" is left out"
+    example: "Delete *the copy the script has made*."
+    check: "Put it back: the copy which the script has made."
+  this-small:
+    phrase: a change this small
+    group: grammar
+    meaning: so small a change
+    example: "*A change this small* does not need a meeting."
+    check: "Before an adjective, \"this\" can mean \"so\"."
+  participle-start:
+    phrase: Left unchecked, … / Read alone, …
+    group: grammar
+    meaning: if nobody checks it / if you read it alone
+    example: "*Left unchecked*, small errors add up."
+    check: "Read the first words as an \"if\" sentence."
